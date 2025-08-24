@@ -11,6 +11,11 @@ class ConfigService {}
 class DevelopmentConfigService extends ConfigService {}
 class ProductionConfigService extends ConfigService {}
 
+// By default the scope of providers is singleton.
+// So only one instance will be created and shared across the application.
+// It is possible to change the scope to request or transient.
+// Where transient scope means a new instance is created each time it is injected.
+// And request scope means a new instance is created per request.
 @Injectable()
 export class CoffeeBrandsFactory {
   async create() {
