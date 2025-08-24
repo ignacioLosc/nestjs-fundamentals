@@ -1,18 +1,21 @@
-import { Module } from '@nestjs/common';
+import { Injectable, Module } from '@nestjs/common';
 import { CoffeesController } from './coffees.controller';
 import { CoffeesService } from './coffees.service';
 import { Coffee } from './entities/coffee.entity';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { Flavor } from './entities/flavor.entity';
 import { Event } from 'src/events/entities/event.entity';
+import { COFFEE_BRANDS, COFFEE_BRANDS_FACTORY } from './coffees.constants';
 
 class ConfigService {}
 class DevelopmentConfigService extends ConfigService {}
 class ProductionConfigService extends ConfigService {}
-class CoffeeBrandsFactory {
-  create() {
+
+@Injectable()
+export class CoffeeBrandsFactory {
+  async create() {
     // This could fetch from a database or an external service
-    return ['starbucks', 'dunkin'];
+    return Promise.resolve(['starbucks', 'dunkin']);
   }
 }
 
@@ -21,11 +24,12 @@ class CoffeeBrandsFactory {
   controllers: [CoffeesController],
   providers: [
     CoffeesService,
-    { provide: 'COFFEE_BRANDS', useValue: ['buddy brew', 'nescafe'] },
+    CoffeeBrandsFactory, // Added CoffeeBrandsFactory to providers
+    { provide: COFFEE_BRANDS, useValue: ['buddy brew', 'nescafe'] },
     {
-      provide: 'COFFEE_BRANDS',
-      useFactory: (brandsFactory: CoffeeBrandsFactory) =>
-        brandsFactory.create(),
+      provide: COFFEE_BRANDS_FACTORY,
+      useFactory: async (brandsFactory: CoffeeBrandsFactory) =>
+        await brandsFactory.create(),
       inject: [CoffeeBrandsFactory],
     },
     {
