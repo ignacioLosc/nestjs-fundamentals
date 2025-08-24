@@ -9,6 +9,12 @@ import { Event } from 'src/events/entities/event.entity';
 class ConfigService {}
 class DevelopmentConfigService extends ConfigService {}
 class ProductionConfigService extends ConfigService {}
+class CoffeeBrandsFactory {
+  create() {
+    // This could fetch from a database or an external service
+    return ['starbucks', 'dunkin'];
+  }
+}
 
 @Module({
   imports: [TypeOrmModule.forFeature([Coffee, Flavor, Event])],
@@ -16,6 +22,12 @@ class ProductionConfigService extends ConfigService {}
   providers: [
     CoffeesService,
     { provide: 'COFFEE_BRANDS', useValue: ['buddy brew', 'nescafe'] },
+    {
+      provide: 'COFFEE_BRANDS',
+      useFactory: (brandsFactory: CoffeeBrandsFactory) =>
+        brandsFactory.create(),
+      inject: [CoffeeBrandsFactory],
+    },
     {
       provide: ConfigService,
       useClass:
