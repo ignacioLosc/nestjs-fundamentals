@@ -16,6 +16,10 @@ class ProductionConfigService extends ConfigService {}
 // It is possible to change the scope to request or transient.
 // Where transient scope means a new instance is created each time it is injected.
 // And request scope means a new instance is created per request.
+
+// These settings bubble up the module tree.
+// Which means that if the service has request scope
+// Then the controller will also have request scope.
 @Injectable()
 export class CoffeeBrandsFactory {
   async create() {
