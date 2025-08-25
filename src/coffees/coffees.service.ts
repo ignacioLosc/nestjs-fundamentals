@@ -8,6 +8,7 @@ import { Flavor } from './entities/flavor.entity';
 import { PaginationQueryDto } from 'src/common/dto/pagination-query.dto';
 import { Event } from 'src/events/entities/event.entity';
 import { COFFEE_BRANDS, COFFEE_BRANDS_FACTORY } from './coffees.constants';
+import { ConfigService } from '@nestjs/config';
 
 @Injectable()
 export class CoffeesService {
@@ -19,9 +20,13 @@ export class CoffeesService {
     private readonly connection: DataSource,
     @Inject(COFFEE_BRANDS) coffeeBrands: string[],
     @Inject(COFFEE_BRANDS_FACTORY) coffeeBrands2: string[],
+    private readonly configService: ConfigService,
   ) {
-    console.log(coffeeBrands);
-    console.log(coffeeBrands2);
+    const databaseHost = this.configService.get<string>(
+      'DATABASE_HOST',
+      'default_fallback_host',
+    );
+    console.log(databaseHost);
   }
 
   findAll(paginationQuery: PaginationQueryDto) {
