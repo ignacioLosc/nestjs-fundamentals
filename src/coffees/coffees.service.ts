@@ -22,8 +22,8 @@ export class CoffeesService {
     @Inject(COFFEE_BRANDS_FACTORY) coffeeBrands2: string[],
     private readonly configService: ConfigService,
   ) {
-    const databaseHost = this.configService.get<string>(
-      'DATABASE_HOST',
+    const databaseHost = this.configService.get(
+      'database.host',
       'default_fallback_host',
     );
     console.log(databaseHost);
