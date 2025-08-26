@@ -5,22 +5,26 @@ import { CoffeesModule } from './coffees/coffees.module';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { CoffeeRatingModule } from './coffee-rating/coffee-rating.module';
 import { ConfigModule } from '@nestjs/config';
-import coffeesConfig from './coffees/confing/coffees.config';
+import appConfig from './config/app.config';
 
 @Module({
   imports: [
-    ConfigModule.forFeature(coffeesConfig),
-    CoffeesModule,
-    TypeOrmModule.forRoot({
-      type: 'postgres',
-      host: 'localhost',
-      port: 5432,
-      username: 'postgres',
-      password: 'pass123',
-      database: 'postgres',
-      autoLoadEntities: true,
-      synchronize: true,
+    TypeOrmModule.forRootAsync({
+      useFactory: () => ({
+        type: 'postgres',
+        host: 'localhost',
+        port: 5432,
+        username: 'postgres',
+        password: 'pass123',
+        database: 'postgres',
+        autoLoadEntities: true,
+        synchronize: true,
+      }),
     }),
+    ConfigModule.forRoot({
+      load: [appConfig],
+    }),
+    CoffeesModule,
     CoffeeRatingModule,
   ],
   controllers: [AppController],
