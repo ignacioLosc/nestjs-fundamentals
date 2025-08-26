@@ -7,6 +7,7 @@ import { Flavor } from './entities/flavor.entity';
 import { Event } from 'src/events/entities/event.entity';
 import { COFFEE_BRANDS, COFFEE_BRANDS_FACTORY } from './coffees.constants';
 import { ConfigModule } from '@nestjs/config';
+import coffeesConfig from './confing/coffees.config';
 
 class ConfigService {}
 class DevelopmentConfigService extends ConfigService {}
@@ -48,6 +49,10 @@ export class CoffeeBrandsFactory {
         process.env.NODE_ENV === 'development'
           ? DevelopmentConfigService
           : ProductionConfigService,
+    },
+    {
+      provide: 'CONFIGURATION(coffees)', // Added provider for CONFIGURATION(coffees)
+      useValue: {}, // Replace with actual configuration object or factory
     },
   ],
   exports: [CoffeesService],
