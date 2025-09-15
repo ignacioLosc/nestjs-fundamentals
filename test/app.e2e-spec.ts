@@ -9,7 +9,7 @@ describe('AppController (e2e)', () => {
 
   beforeAll(async () => {
     const moduleFixture: TestingModule = await Test.createTestingModule({
-      imports: [AppModule],
+      imports: [AppModule], // we're initializing the whole application for this test
     }).compile();
 
     app = moduleFixture.createNestApplication();
